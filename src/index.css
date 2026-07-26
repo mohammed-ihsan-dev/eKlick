@@ -1,0 +1,272 @@
+/* ==========================================================================
+   eKlick — Student Information Operating System (Design System)
+   Tagline: "Everything a Kerala Student Needs. One Trusted Platform."
+   Color Palette: Warm Off-White (#FCFCF9), Forest Green (#2F6B4F), Copper (#B46A36)
+   Typography: Manrope (Headings), Inter (Body)
+   ========================================================================== */
+
+:root {
+  /* Neutrals (80%) */
+  --bg-main: #FAFBFC;
+  --bg-surface: #FFFFFF;
+  --bg-hover: #F3F4F6;
+  --bg-subtle: #F8FAFC;
+  --text-primary: #1F2937;
+  --text-secondary: #667085;
+  --text-muted: #9CA3AF;
+  --border-color: #E6E8EC;
+  --border-dark: #D1D5DB;
+
+  /* Forest Green Primary (15%) */
+  --forest-green: #2F6F57;
+  --forest-green-hover: #265946;
+  --deep-moss: #315C4D;
+  --forest-green-light: #F0F7F4;
+  --forest-green-border: rgba(47, 111, 87, 0.2);
+
+  /* Warm Amber Accent (5%) */
+  --warm-amber: #C68A2D;
+  --warm-amber-hover: #A77323;
+  --warm-amber-light: #FFFBF0;
+  --warm-amber-border: rgba(198, 138, 45, 0.25);
+
+  /* Legacy alias mapping for safety */
+  --copper: #C68A2D;
+  --copper-hover: #A77323;
+  --copper-light: #FFFBF0;
+  --copper-border: rgba(198, 138, 45, 0.25);
+
+  /* Functional Status Colors */
+  --success: #2E7D32;
+  --success-light: #E8F5E9;
+  --warning: #F59E0B;
+  --warning-light: #FFFBEB;
+  --danger: #DC2626;
+  --error: #DC2626;
+  --error-light: #FEF2F2;
+
+  /* Spacing Grid (8px System) */
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-6: 48px;
+  --space-8: 64px;
+
+  /* Border Radius */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  --radius-full: 9999px;
+
+  /* Shadows (Clean SaaS Quality) */
+  --shadow-sm: 0 1px 3px rgba(31, 41, 55, 0.05);
+  --shadow-md: 0 4px 14px -2px rgba(31, 41, 55, 0.08);
+  --shadow-lg: 0 12px 28px -4px rgba(31, 41, 55, 0.1);
+
+  /* Typography */
+  --font-heading: 'Sora', 'Manrope', sans-serif;
+  --font-body: 'Inter', sans-serif;
+}
+
+/* Reset & Base */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  color: var(--text-primary);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+/* Header & Top Bar Navigation */
+.workspace-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Card System */
+.ek-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: var(--space-3);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+}
+
+.ek-card:hover {
+  border-color: var(--forest-green-border);
+  box-shadow: var(--shadow-md);
+}
+
+.ek-card-flat {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: var(--space-3);
+}
+
+/* Button System */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 9px 18px;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  border: 1px solid transparent;
+  outline: none;
+  white-space: nowrap;
+}
+
+.btn-primary {
+  background: var(--forest-green);
+  color: #FFFFFF;
+  border-color: var(--forest-green);
+}
+
+.btn-primary:hover {
+  background: var(--forest-green-hover);
+  box-shadow: 0 4px 12px rgba(47, 107, 79, 0.25);
+}
+
+.btn-copper {
+  background: var(--copper);
+  color: #FFFFFF;
+  border-color: var(--copper);
+}
+
+.btn-copper:hover {
+  background: var(--copper-hover);
+}
+
+.btn-secondary {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border-color: var(--border-color);
+}
+
+.btn-secondary:hover {
+  background: var(--bg-hover);
+  border-color: var(--forest-green);
+  color: var(--forest-green);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-secondary);
+  border-color: transparent;
+}
+
+.btn-ghost:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.btn-sm {
+  padding: 6px 12px;
+  font-size: 0.82rem;
+  border-radius: var(--radius-sm);
+}
+
+.btn-lg {
+  padding: 12px 24px;
+  font-size: 1rem;
+  border-radius: var(--radius-md);
+}
+
+/* Badges & Verification Indicators */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.badge-forest {
+  background: var(--forest-green-light);
+  color: var(--forest-green);
+  border: 1px solid var(--forest-green-border);
+}
+
+.badge-copper {
+  background: var(--copper-light);
+  color: var(--copper);
+  border: 1px solid var(--copper-border);
+}
+
+.badge-sage {
+  background: var(--sage-green-light);
+  color: var(--forest-green);
+  border: 1px solid rgba(126, 166, 140, 0.3);
+}
+
+.badge-neutral {
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-color);
+}
+
+.badge-official {
+  background: #E8F5E9;
+  color: #2E7D32;
+  border: 1px solid #A5D6A7;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-main);
+}
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-secondary);
+}
